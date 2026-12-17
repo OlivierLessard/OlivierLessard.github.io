@@ -1,0 +1,11 @@
+{%- comment -%} Talk titles hold "Title <br/><img src='...'>": split them into text and image {%- endcomment -%}
+{%- assign talk_title = post.title | split: "<br/>" | first | strip -%}
+{%- assign talk_image = post.title | split: "src='" | last | split: "'" | first -%}
+<div class="pub-row">
+  <a class="pub-row__image" href="{{ post.url }}" tabindex="-1" aria-hidden="true">{% if post.title contains "src='" %}<img src="{{ talk_image }}" alt="">{% endif %}</a>
+  <div class="pub-row__text">
+    <h3><a href="{{ post.url }}">{{ talk_title }}</a></h3>
+    <p>{{ post.type }} at {{ post.venue }}, {{ post.location }}</p>
+    <p><em>{{ post.date | date: "%B %-d, %Y" }}</em></p>
+  </div>
+</div>

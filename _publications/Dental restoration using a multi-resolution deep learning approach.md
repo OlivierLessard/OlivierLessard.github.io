@@ -1,5 +1,7 @@
 ---
 title: "Dental restoration using a multi-resolution deep learning approach <br/><img src='/images/dental.png' width='600' height='400'>"
+authors: "Olivier Lessard, François Guibault, Julia Keren, Farida Cheriet"
+video: /files/preview33.mp4 # shown instead of the image on the main page
 collection: publications
 category: conferences
 permalink: /publication/2009-10-01-paper-title-number-1

@@ -60,6 +60,7 @@ Working from a different OS, or just want to avoid installing dependencies? You 
 
 You can build and execute the container by running the following command in the repository:
 
+First launch docker desktop!!
 ```bash
 chmod -R 777 .
 docker compose up

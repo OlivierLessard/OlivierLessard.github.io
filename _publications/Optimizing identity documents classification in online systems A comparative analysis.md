@@ -1,5 +1,6 @@
 ---
 title: "Optimizing identity documents classification in online systems: A comparative analysis <br/><img src='/images/prototypical_network.png' width='600' height='400'>"
+authors: "Joris Voerman, Musab Al-Ghadi, Nicolas Sidère, Mickaël Coustaty, Olivier Lessard"
 collection: publications
 category: manuscripts
 permalink: /publication/2024-02-17-paper-title-number-4

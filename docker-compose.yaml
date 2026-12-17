@@ -3,7 +3,8 @@ services:
     image: jekyll-site
     build: .
     volumes: [ .:/usr/src/app ]
-    ports: [ 4000:4000 ]
-    user: 1000:1000
-    environment: [ JEKYLL_ENV=docker ]
+    ports: [ 4001:4000 ]
+    # user: 1000:1000
+    user: root
+    environment: [ JEKYLL_ENV=docker, RUBYOPT=-r/usr/src/app/scripts/_webrick_range_fix.rb ]
     command: jekyll serve -H 0.0.0.0 -w --config _config.yml,_config_docker.yml

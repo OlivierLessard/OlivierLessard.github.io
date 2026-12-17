@@ -1,0 +1,12 @@
+{%- comment -%} Publication titles hold "Title <br/><img src='...'>": split them into text and image {%- endcomment -%}
+{%- assign pub_title = post.title | split: "<br/>" | first | strip -%}
+{%- assign my_name = site.name | prepend: "<strong>" | append: "</strong>" -%}
+{%- assign pub_image = post.title | split: "src='" | last | split: "'" | first -%}
+<div class="pub-row">
+  <a class="pub-row__image" href="{{ post.url }}" tabindex="-1" aria-hidden="true">{% if post.video %}<video src="{{ post.video }}" autoplay muted loop playsinline disablepictureinpicture oncontextmenu="return false"></video>{% elsif post.title contains "src='" %}<img src="{{ pub_image }}" alt="">{% endif %}</a>
+  <div class="pub-row__text">
+    <h3><a href="{{ post.url }}">{{ pub_title }}</a></h3>
+    {% if post.authors %}<p>{{ post.authors | replace: site.name, my_name }}</p>{% endif %}
+    <p><em>{{ post.venue }} {{ post.date | date: "%Y" }}</em></p>
+  </div>
+</div>

@@ -10,44 +10,52 @@ redirect_from:
 
 {% include base_path %}
 
-<div style="display: flex; align-items: center; gap: 30px; margin-bottom: 30px; flex-wrap: wrap;">
-  <div style="text-align: left; max-width: 400px;">
-    <h2 style="margin-top: 0;"><strong>Olivier Lessard</strong></h2>
+<div class="home-header">
+  <img class="home-header__photo" src="/images/LinkedIn IMG_6997.JPG" alt="Olivier Lessard">
+  <div class="home-header__text">
+    <h1>Olivier Lessard</h1>
+    <p class="home-header__degrees">M.A.Sc., B.Eng.</p>
+    <p class="home-header__tagline">Computer Vision, Deep Learning, Robot Learning</p>
     <p>Ph.D. Candidate in Computer Engineering<br>
-    Polytechnique Montreal, MILA<br>
-    <i class="fa fa-envelope"></i> olivier-lessard@videotron.ca<br>
-    <i class="fa fa-map-marker"></i> Montreal, QC, Canada</p>
-    <p><strong>Research Interests:</strong><br>
-    Computer Vision, Deep Learning, Robot Learning</p>
+    At Mila, Polytechnique Montreal</p>
+    <div class="home-header__logos">
+      <img src="/images/mila.jpg" alt="Mila">
+      <img src="/images/polymtl.png" alt="Polytechnique Montréal">
+    </div>
+    <div class="home-header__links">
+      <a href="{{ site.author.googlescholar }}" title="Google Scholar" aria-label="Google Scholar"><i class="ai ai-google-scholar" aria-hidden="true"></i></a>
+      <a href="https://github.com/{{ site.author.github }}" title="GitHub" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+      <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}" title="LinkedIn" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+      <a href="mailto:{{ site.author.email }}" title="{{ site.author.email }}" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+    </div>
   </div>
-  <div>
-    <img src='/images/LinkedIn IMG_6997.JPG' width='200' style='border-radius: 10px;'>
+
+  <div class="home-bio" markdown="1">
+**Bio:** I am doing my PhD at Mila, where I work on the next wave of autonomous robots. I am interested in how humans and robots perceive and interact with the 3D world.
   </div>
 </div>
 
-Education 
-======
+<hr class="home-divider">
 
-Ph.D    Computer Engineering,   2026-...<br>
-M.A.Sc. Computer Engineering,   2022<br>
-B.Eng.  Electrical Engineering, 2021<br>
 
-<img src='/images/mila.jpg' width='70' height='70'>
-<img src='/images/polymtl.png' width='200' height='50'><br>
 
 Publications
 ======
-  <ul>{% for post in site.publications reversed %}
-    {% include archive-single-cv.html %}
-  {% endfor %}</ul>
+{% for post in site.publications reversed %}
+{% include publication-row.html %}
+{% endfor %}
 
----
+**Journal Reviewer** 
+*  IEEE Transactions on Medical Imaging
+*  ICLR World Model Workshop
 
-Talks
-======
-  <ul>{% for post in site.talks reversed %}
-    {% include archive-single-talk-cv.html  %}
-  {% endfor %}</ul>
+
+<section class="talks-section">
+<h1 id="talks">Talks</h1>
+{% for post in site.talks reversed %}
+{% include talk-row.html %}
+{% endfor %}
+</section>
   
 <!-- Teaching
 ======
@@ -55,60 +63,82 @@ Talks
     {% include archive-single-cv.html %}
   {% endfor %}</ul> -->
 
----
-
 Work experiences
 ======
-<div style="display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:15px;">
-  <img src='/images/HQ.png' alt='HQ Logo' style='border-radius: 10px; width:200px; max-width:100%; height:auto;'>
-  <img src='/images/enphase.png' alt='Enphase Logo' style='border-radius: 10px; width:200px; max-width:100%; height:auto;'>
-  <img src='/images/IMDS.jpg' alt='IMDS Logo' style='border-radius: 10px; width:150px; max-width:100%; height:auto;'>
-  <img src='/images/humanitas.jpg' alt='Humanitas Logo' style='border-radius: 10px; width:100px; max-width:100%; height:auto;'>
-</div>
-
-**Research Engineer**, Humanitas Solutions, 2025
+<div class="timeline">
+<div class="timeline__item">
+<div class="timeline__date">2025</div>
+<div class="timeline__card">
+<div class="timeline__logo"><img src="/images/humanitas.jpg" alt="Humanitas Solutions"></div>
+<div class="timeline__body" markdown="1">
+**Robotics Research Engineer**, Humanitas Solutions
   * Build AI agents using LLMs, NVIDIA DeepStream, sensor fusion, model optimization for autonomous robots
   * Integrate visual odometry and SLAM solutions into to a fleet of drone simulation (Gazebo)
-
-**AI Product Manager**, IMDS Software, 2023 
+</div>
+</div>
+</div>
+<div class="timeline__item">
+<div class="timeline__date">2023</div>
+<div class="timeline__card">
+<div class="timeline__logo"><img src="/images/IMDS.jpg" alt="IMDS Software"></div>
+<div class="timeline__body" markdown="1">
+**Principal Research Engineer**, IMDS Software
   * Won a tender for a new business opportunity by training a large-scale face recognition model on 40M
 images, develop a vehicle recognition system for mobile app
   * Use transformer foundation models to improve cursive handwriting recognition with 20% CER reduction
   * Manage a R&D team of 5 researchers and engineers on document analysis and facial recognition, define
 research areas and experimental design (OCR/HWR, CRNN, Vit, LLM, few-shot learning)
   * Present as a speaker at the ICDAR 2024 conference a comprehensive document analysis system
-  * Collaborate with research labs form Rennes, LaRochelle and Paris Universities
-
-**Computer Vision Scientist**, Enphase Energy, 2022
+  * Collaborate with research labs from Rennes, LaRochelle and Paris Universities
+</div>
+</div>
+</div>
+<div class="timeline__item">
+<div class="timeline__date">2022</div>
+<div class="timeline__card">
+<div class="timeline__logo"><img src="/images/enphase.png" alt="Enphase Energy"></div>
+<div class="timeline__body" markdown="1">
+**Computer Vision Engineer**, Enphase Energy
   * Reconstruct 3D polygonal surfaces from depth images and LiDAR data
   * Develop APIs and 2D object detectors (YOLO, MaskDino) for tree detection
-
-**Computer Vision Scientist** Intern, Hydro-Quebec, 2020
+</div>
+</div>
+</div>
+<div class="timeline__item">
+<div class="timeline__date">2020</div>
+<div class="timeline__card">
+<div class="timeline__logo"><img src="/images/HQ.png" alt="Hydro-Québec" class="timeline__logo--wide"></div>
+<div class="timeline__body" markdown="1">
+**Research Scientist** Intern, Hydro-Quebec
   * Segmenting images using ensemble methods (model averaging) for predictive maintenance
   * Develop an end-to-end training pipeline with MLflow to manage AI models on cloud
+</div>
+</div>
+</div>
+</div>
 
 ***
 
-Skills
+Social and Leadership
 ======
-* Programming: Python (4 years), C++ (2 years), Go (1 year), Java (1 years), Javascript (1 years)
-* Libraries: PyTorch, Lightning, TF, Sk-learn, OpenCV, Open3D, ONNX, TensorRT, React, MLflow
-* Tools: Git, Docker, AWS, GCP, Jira, Slurm, agile, MS Project, MQTT, PostgreSQL, NVIDIA DeepStream
-* Bilingual: French; English
-* Autonomy further developed during a student exchange and ease of integration
 
----
+<div class="columns-3">
+<div markdown="1">
+### AI Annotation Platform
+*Personal project, 2025*
 
+An AI-powered image annotation platform with zero-shot object detection, built end to end from the cloud storage and database to the user interface. [View on GitHub](https://github.com/OlivierLessard/Hii-Annotation)
+</div>
+<div markdown="1">
+### Student Committee Director
+*Polyrad, Polytechnique Montréal, 2020–2021*
 
-Other social and leadership experiences
-======
-**AI Annotation Platform Project**  (Personal Initiative) 2025
-  * Develop a comprehensive AI platform (https://github.com/OlivierLessard/Hii-Annotation), demonstrating cross-functional expertise in cloud storage, database architecture, frontend development, UX, and zero-shot object detection
+Led the committee and adapted its projects during the pandemic, while building relationships with partners. Committee member from 2016 to 2021, with a nomination as Director of the Year.
+</div>
+<div markdown="1">
+### Student Exchange in Belgium
+*Université libre de Bruxelles (ULB), Winter 2018*
 
-**Student Committee Director** (Polyrad) – Polytechnique Montréal 2020-2021
-  * Quickly adapting the committee's projects in the context of a pandemic
-  * Maintain a long-term vision of the committee and build good relationships with partners
-  * Nomination as Director of the Year, members of the committee from 2016 to 2021, testifying to my sustained commitment and leadership abilities.
-
-**Student exchange in Belgium** – Université libre de Bruxelles (ULB) Winter 2018
-  *  Integrate quickly into new contexts, adapting to new teaching methods and working with multicultural teams
+A semester abroad, adapting to new teaching methods and working with multicultural teams.
+</div>
+</div>

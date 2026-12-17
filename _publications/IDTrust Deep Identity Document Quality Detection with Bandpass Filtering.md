@@ -1,5 +1,6 @@
 ---
 title: "IDTrust: Deep Identity Document Quality Detection with Bandpass Filtering <br/><img src='/images/idtrust.png' width='600' height='400'>"
+authors: "Musab Al-Ghadi, Joris Voerman, Mickaël Coustaty, Olivier Lessard, Nicolas Sidère"
 collection: publications
 category: conferences
 permalink: /publication/2015-10-01-paper-title-number-3

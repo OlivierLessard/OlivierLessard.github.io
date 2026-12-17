@@ -1,5 +1,6 @@
 ---
 title: "Semi-supervised segmentation of tooth from 3D scanned dental arches <br/><img src='/images/mesh segmentation.png' width='600' height='400'>"
+authors: "Ammar Alsheghri, Farnoosh Ghadiri, Ying Zhang, Olivier Lessard, Julia Keren, Farida Cheriet, François Guibault"
 collection: publications
 category: conferences
 permalink: /publication/2010-10-01-paper-title-number-2
